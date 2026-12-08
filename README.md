@@ -5,7 +5,7 @@
 A canonical, synthesis-verified, **dual-abstraction** hardware-Trojan benchmark
 with **generation-time ground truth**. This repository holds the sample-schema
 contract, the `htbench` enforcement package, and the first data release: the
-flow-labelled Trojan population (TROVE, v1.1 draft) under `release/`. The LLM
+flow-labelled Trojan population (TROVE, v1.2) under `release/`. The LLM
 insertion engine and the production extractor are later work units.
 
 The one rule the whole project protects: **ground truth is recorded at the
@@ -13,54 +13,60 @@ moment of insertion, never reconstructed afterward by keyword heuristics.**
 
 ## Get the benchmark
 
-The data is in `release/v1.1-draft/`. Start with `release/README.md`, which
-describes the layout, the tiers and the known limits, and with
-`release/v1.1-draft/labels.jsonl`, which has one line per (sample, flow).
+The data is in `release/v1.2/`, one folder per circuit. Start with
+`release/README.md`, which describes the layout, the tiers and the known
+limits, and with `release/v1.2/labels.jsonl`, which has one line per
+(sample, flow).
 
-- 1,748 samples (874 live twins and 874 decoys) on 46 ISCAS-89 and ITC'99
-  hosts, synthesized with three flows: 5,244 label records.
+- 46 circuits (27 ISCAS-89, 19 ITC'99). Each circuit has one Trojan-free
+  design and 38 Trojan-inserted variants (19 live twins and 19 decoys):
+  1,748 variants, synthesized with three flows, 5,244 label records.
 - Each record states whether the Trojan is functional, inert or removed after
   synthesis, with the equivalence proof and the witness behind the label.
-- The 27 ISCAS-89 hosts come with netlists and RTL. The 19 ITC'99 hosts come
-  with labels, netlist hashes and witnesses only, because ITC'99 is licensed
-  under EUPL-1.2.
+- The 27 ISCAS-89 circuits come with netlists and RTL. The 19 ITC'99 circuits
+  come with labels, netlist hashes and witnesses only, because ITC'99 is
+  licensed under EUPL-1.2.
 
 Check a copy of the release with:
 
 ```bash
-python tools/htbench/export_release.py --check release/v1.1-draft
+python tools/htbench/export_release.py --check release/v1.2
 ```
 
 The label definitions are in `spec/DRAFT-flow-labels-v1.1-2026-11-23.md`. That
-spec is a draft, so tiers and layout can still change.
+spec is a draft, so tiers can still change.
 
-## Where are the Trojan-inserted designs?
+## Where are the Trojan-free and Trojan-inserted designs?
 
-They are in `release/v1.1-draft/data/samples/`, one folder per sample. The Trojan-free
-designs are in `release/v1.1-draft/golden/`.
+Each circuit has its own folder, `release/v1.2/circuits/<host>/`, with both
+versions side by side:
 
 | Path | Content |
 |---|---|
-| `release/v1.1-draft/data/samples/<sample_id>/rtl.v` | host RTL with the Trojan inserted |
-| `release/v1.1-draft/data/samples/<sample_id>/sample.json` | host, Trojan class, sub-variant, parameters |
-| `release/v1.1-draft/data/samples/<sample_id>/flow_labels/<flow_id>/netlist.v` | Trojan-inserted netlist after that synthesis flow |
-| `release/v1.1-draft/data/samples/<sample_id>/flow_labels/<flow_id>/label.json` | the label for that netlist |
-| `release/v1.1-draft/golden/<host>/<flow_id>/netlist.v` | Trojan-free netlist of the same host and flow |
+| `circuits/<host>/trojan_free/rtl.v` | host RTL without a Trojan |
+| `circuits/<host>/trojan_free/<flow_id>/netlist.v` | Trojan-free netlist after that synthesis flow |
+| `circuits/<host>/trojan_inserted/<variant>/rtl.v` | host RTL with the Trojan inserted |
+| `circuits/<host>/trojan_inserted/<variant>/sample.json` | Trojan class, sub-variant, parameters |
+| `circuits/<host>/trojan_inserted/<variant>/<flow_id>/netlist.v` | Trojan-inserted netlist after that flow |
+| `circuits/<host>/trojan_inserted/<variant>/<flow_id>/label.json` | the label for that netlist |
 
-Sample names say which class a design belongs to. `<host>__lt…` is a live twin
-(positive class), for example [`s27__lt6_ring`](release/v1.1-draft/data/samples/s27__lt6_ring).
-`<host>__t…` is a decoy (negative class), for example
-[`s27__t4_seq_sat`](release/v1.1-draft/data/samples/s27__t4_seq_sat).
+Variant names say which class a design belongs to. `lt…` is a live twin
+(positive class), for example
+[`circuits/s27/trojan_inserted/lt6_ring`](release/v1.2/circuits/s27/trojan_inserted/lt6_ring).
+`t…` is a decoy (negative class), for example
+[`circuits/s27/trojan_inserted/t4_seq_sat`](release/v1.2/circuits/s27/trojan_inserted/t4_seq_sat).
+Both are compared against
+[`circuits/s27/trojan_free`](release/v1.2/circuits/s27/trojan_free).
 
 The release has 3,078 Trojan-inserted netlists and 1,026 Trojan-inserted RTL
-files, all on the 27 ISCAS-89 hosts (names starting with `s`). The 722 samples
-on the 19 ITC'99 hosts (names starting with `b`) have labels and witnesses but
-no `rtl.v` or `netlist.v`, for the licence reason given in `LICENSE-DATA`.
+files, all on the 27 ISCAS-89 circuits (names starting with `s`). The 722
+variants on the 19 ITC'99 circuits (names starting with `b`) have labels and
+witnesses but no `rtl.v`, `netlist.v` or `trojan_free/` folder, for the
+licence reason given in `LICENSE-DATA`.
 
-GitHub lists at most 1,000 entries per folder and `data/samples` has 1,748, so
-the web page cuts the list off and shows mostly ITC'99 samples first. Use
-`release/v1.1-draft/labels.jsonl` to find a sample: it has one line per sample and flow,
-with the tier and the folder path.
+Version 1.1-draft had the same files in another layout (one folder per sample,
+Trojan-free designs in a separate `golden/` folder). It is kept at the git tag
+`v1.1-draft`.
 
 ## What is in here
 

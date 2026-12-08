@@ -16,6 +16,10 @@ Output tree (--out):
   data/samples/<sample_id>/flow_labels/<flow_id>/label.json, netlist.v,
       witness.vec, power_up_state.json
 
+From v1.2 the published release is regrouped per circuit by reorganize_release.py
+(circuits/<host>/trojan_free, circuits/<host>/trojan_inserted/<variant>/<flow_id>);
+--check reads either layout from the "layout" field of MANIFEST.json.
+
 Usage:
   python tools/htbench/export_release.py --twins T --campaign C --out OUT
   python tools/htbench/export_release.py --check OUT
@@ -403,6 +407,15 @@ def check(root):
     root = Path(root)
     man = json.loads((root / "MANIFEST.json").read_text())
     labels_only_hosts = set(man["labels_only_hosts"])
+    # v1.1-draft is by_sample (data/samples/<sample_id>/flow_labels/<flow_id>, golden/<host>); from v1.2 the
+    # release is by_circuit (circuits/<host>/trojan_inserted/<variant>/<flow_id>, circuits/<host>/trojan_free).
+    by_circuit = man.get("layout") == "by_circuit"
+
+    def sample_dir(flow_dir):
+        return flow_dir.parent if by_circuit else flow_dir.parent.parent
+
+    def golden_dir(host):
+        return root / "circuits" / host / "trojan_free" if by_circuit else root / "golden" / host
     fails = collections.defaultdict(list)
     idx = jl(root / "labels.jsonl")
     flows = {f["flow_id"] for f in json.loads((root / "flows.json").read_text())}
@@ -413,6 +426,11 @@ def check(root):
         d = root / x["path"]
         L = json.loads((d / "label.json").read_text())
         key = (L["sample_id"], L["flow_id"])
+        sj = sample_dir(d) / "sample.json"
+        if not sj.exists() or json.loads(sj.read_text())["sample_id"] != L["sample_id"]:
+            fails["sample.json missing or for another sample"].append(key)
+        if by_circuit and (d.parent.parent.parent.name != L["host_id"] or d.name != L["flow_id"]):
+            fails["label stored under the wrong circuit or flow folder"].append(key)
         if key in seen:
             fails["duplicate label"].append(key)
         seen.add(key)
@@ -426,8 +444,8 @@ def check(root):
         if L["host_id"] in EXCLUDED_HOSTS:
             fails["excluded host present"].append(key)
         if L["host_id"] in labels_only_hosts:
-            sd = root / "data" / "samples" / L["sample_id"]
-            if (d / "netlist.v").exists() or (sd / "rtl.v").exists() or (root / "golden" / L["host_id"]).exists():
+            sd = sample_dir(d)
+            if (d / "netlist.v").exists() or (sd / "rtl.v").exists() or golden_dir(L["host_id"]).exists():
                 fails["netlist or RTL shipped for a labels-only host"].append(key)
         else:
             nl = d / "netlist.v"
@@ -435,10 +453,10 @@ def check(root):
                 fails["netlist missing"].append(key)
             elif sha256(nl) != L["netlists"]["trojan_sha256"]:
                 fails["netlist hash mismatch"].append(key)
-            g = root / "golden" / L["host_id"] / L["netlists"]["golden_flow_id"] / "netlist.v"
+            g = golden_dir(L["host_id"]) / L["netlists"]["golden_flow_id"] / "netlist.v"
             if not g.exists() or sha256(g) != L["netlists"]["golden_sha256"]:
                 fails["golden missing or hash mismatch"].append(key)
-            if not (root / "data" / "samples" / L["sample_id"] / "rtl.v").exists():
+            if not (sample_dir(d) / "rtl.v").exists():
                 fails["rtl missing"].append(key)
         same = L["netlists"]["trojan_sha256"] == L["netlists"]["golden_sha256"]
         if L["netlists"]["identical"] != same:
