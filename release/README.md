@@ -1,55 +1,85 @@
-# TROVE flow-labelled release, v1.1 draft
+# TROVE flow-labelled release, v1.2
 
 This folder holds the flow-labelled Trojan population defined in
 `spec/DRAFT-flow-labels-v1.1-2026-11-23.md`. The spec is a draft, so the tier
-definitions and the file layout can still change.
+definitions can still change.
 
-## Contents of `v1.1-draft/`
+v1.2 has the same data as v1.1-draft, regrouped by circuit: each circuit has
+one folder with its Trojan-free design and all its Trojan-inserted variants.
+No label, netlist, RTL file or witness was changed; every file has the same
+bytes as in v1.1-draft. The v1.1-draft layout (one folder per sample, golden
+designs apart) is kept at the git tag
+[`v1.1-draft`](https://github.com/MahdiFazeli79/ht-benchmark/tree/v1.1-draft/release/v1.1-draft)
+and in the Zenodo record of that version.
 
-| Path | What it is |
+## Layout of `v1.2/`
+
+```
+v1.2/
+  labels.jsonl  flows.json  hosts.json  MANIFEST.json
+  circuits/<host>/
+    trojan_free/
+      rtl.v                          host RTL, no Trojan
+      <flow_id>/netlist.v            host netlist after that flow
+    trojan_inserted/
+      <variant>/                     38 per circuit
+        sample.json                  Trojan class, sub-variant, parameters
+        rtl.v                        host RTL with the Trojan inserted
+        <flow_id>/
+          netlist.v                  Trojan-inserted netlist after that flow
+          label.json                 the label of that netlist (spec section 4)
+          witness.vec                input vectors, one line per clock cycle (FUNCTIONAL records)
+          power_up_state.json        power-up values of flops without reset (grade power_up_only)
+```
+
+Each `label.json` compares `trojan_inserted/<variant>/<flow_id>/netlist.v`
+with `trojan_free/<golden_flow_id>/netlist.v` of the same circuit, where
+`golden_flow_id` is `netlists.golden_flow_id` in the label.
+
+| File | What it is |
 |---|---|
 | `labels.jsonl` | One line per (sample, flow): tier, grade, flags and the folder of the record. Start here. |
-| `data/samples/<sample_id>/sample.json` | Host, Trojan class, sub-variant and parameters of the sample. |
-| `data/samples/<sample_id>/rtl.v` | RTL of the host with the Trojan inserted. |
-| `data/samples/<sample_id>/flow_labels/<flow_id>/label.json` | The label record (spec section 4). |
-| `.../flow_labels/<flow_id>/netlist.v` | The synthesized netlist of the sample under that flow. |
-| `.../flow_labels/<flow_id>/witness.vec` | Primary-input vectors, one line per clock cycle, for FUNCTIONAL records. |
-| `.../flow_labels/<flow_id>/power_up_state.json` | Power-up values of the flops without reset, for grade `power_up_only`. |
-| `golden/<host>/<flow_id>/netlist.v` | Trojan-free netlist of the host under the same flow. |
 | `flows.json` | The synthesis flows, with tool versions and script hashes. |
 | `hosts.json` | Ports, clock, reset, upstream licence and distribution mode of each host. |
 | `MANIFEST.json` | SHA-256 and size of every file. |
 
-Size: 1,748 samples (874 live twins and 874 decoys) on 46 hosts, three flows
-each, 5,244 label records.
+## Size
 
-## Where are the Trojan-inserted designs?
+46 circuits (27 ISCAS-89, 19 ITC'99). Each circuit has 38 Trojan-inserted
+variants, 1,748 in total, synthesized with three flows: 5,244 label records.
 
-They are in `v1.1-draft/data/samples/`, one folder per sample. The Trojan-free
-designs are in `v1.1-draft/golden/`.
+The 38 variants of a circuit are 19 Trojan designs, each built twice:
 
-| Path | Content |
-|---|---|
-| `v1.1-draft/data/samples/<sample_id>/rtl.v` | host RTL with the Trojan inserted |
-| `v1.1-draft/data/samples/<sample_id>/sample.json` | host, Trojan class, sub-variant, parameters |
-| `v1.1-draft/data/samples/<sample_id>/flow_labels/<flow_id>/netlist.v` | Trojan-inserted netlist after that synthesis flow |
-| `v1.1-draft/data/samples/<sample_id>/flow_labels/<flow_id>/label.json` | the label for that netlist |
-| `v1.1-draft/golden/<host>/<flow_id>/netlist.v` | Trojan-free netlist of the same host and flow |
+| Group | Trojan designs | Live twin (positive class) | Decoy (negative class) |
+|---|---|---|---|
+| T3 | chain, comb, mem, reg, weak_dupreg, weak_mux, weak_xor | `lt3_<design>` | `t3_<design>` |
+| T4 | arith_add, arith_mul, contra_bit, contra_spread, seq_fsm, seq_sat, seq_stuck, two_input | `lt4_<design>` | `t4_<design>` |
+| T6 | counter, johnson, lfsr, ring | `lt6_<design>` | `t6_<design>` |
 
-Sample names say which class a design belongs to. `<host>__lt…` is a live twin
-(positive class), for example [`s27__lt6_ring`](v1.1-draft/data/samples/s27__lt6_ring).
-`<host>__t…` is a decoy (negative class), for example
-[`s27__t4_seq_sat`](v1.1-draft/data/samples/s27__t4_seq_sat).
+A live twin and its decoy carry the same Trojan design. In the live twin the
+Trojan still fires after synthesis; in the decoy synthesis removes it or
+leaves it inert. The tier in each label records the outcome per flow:
 
-The release has 3,078 Trojan-inserted netlists and 1,026 Trojan-inserted RTL
-files, all on the 27 ISCAS-89 hosts (names starting with `s`). The 722 samples
-on the 19 ITC'99 hosts (names starting with `b`) have labels and witnesses but
-no `rtl.v` or `netlist.v`, for the licence reason given in `LICENSE-DATA`.
+| Flow | Live twins functional | Live twins removed | Decoys removed | Decoys inert | Decoys other |
+|---|---|---|---|---|---|
+| LL (`ll_classic`) | 874 | 0 | 736 | 138 | 0 |
+| Y_sat | 874 | 0 | 782 | 92 | 0 |
+| Y_seq | 848 | 26 | 817 | 46 | 11 (9 host_perturbation, 2 undecided) |
+ For example,
+[`circuits/s27/trojan_inserted/lt6_ring`](v1.2/circuits/s27/trojan_inserted/lt6_ring)
+is a live twin and
+[`circuits/s27/trojan_inserted/t4_seq_sat`](v1.2/circuits/s27/trojan_inserted/t4_seq_sat)
+a decoy, both compared against
+[`circuits/s27/trojan_free`](v1.2/circuits/s27/trojan_free).
 
-GitHub lists at most 1,000 entries per folder and `data/samples` has 1,748, so
-the web page cuts the list off and shows mostly ITC'99 samples first. Use
-`v1.1-draft/labels.jsonl` to find a sample: it has one line per sample and flow,
-with the tier and the folder path.
+The sample id used in `labels.jsonl` and `sample.json` is
+`<host>__<variant>`, for example `s27__lt6_ring`.
+
+| | ISCAS-89 (`s…`, 27 circuits) | ITC'99 (`b…`, 19 circuits) |
+|---|---|---|
+| `trojan_free/` (RTL and 3 netlists) | yes | no |
+| `trojan_inserted/<variant>/rtl.v` and 3 netlists | yes, 1,026 variants | no |
+| labels, netlist hashes, witnesses, `sample.json` | yes | yes, 722 variants |
 
 ## Tiers
 
@@ -62,7 +92,7 @@ derived from the tier (spec section 8.3).
 
 The 19 ITC'99 hosts (b01 to b22) are distributed as labels only: label
 records, netlist hashes, witnesses and Trojan parameters, with no `netlist.v`,
-`rtl.v` or golden netlist. ITC'99 is licensed under EUPL-1.2
+`rtl.v` or `trojan_free/` folder. ITC'99 is licensed under EUPL-1.2
 (https://github.com/cad-polito-it/I99T), which does not allow derived netlists
 to be redistributed under the CC-BY-4.0 licence of this data. `hosts.json`
 marks these hosts with `"distribution": "labels_only"`. The netlist hashes in
@@ -92,7 +122,7 @@ states no licence; `hosts.json` records this as `NOASSERTION`.
 ## Checking the release
 
 ```
-python tools/htbench/export_release.py --check release/v1.1-draft
+python tools/htbench/export_release.py --check release/v1.2
 ```
 
 The check recomputes each tier from the stored evidence with the decision
