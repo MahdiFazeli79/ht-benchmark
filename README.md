@@ -23,9 +23,9 @@ Trojan-inserted variants, and a `README.md` with the label of every variant.
   1,748 variants, synthesized with three flows, 5,244 label records.
 - Each record states whether the Trojan is functional, inert or removed after
   synthesis, with the equivalence proof and the witness behind the label.
-- The 27 ISCAS-89 circuits come with Verilog and netlists. The 19 ITC'99
-  circuits come with labels, netlist hashes and witnesses only, because
-  ITC'99 is licensed under EUPL-1.2.
+- All 46 circuits come with Verilog and netlists for both versions. The
+  Verilog and netlists of the 19 ITC'99 circuits are under EUPL-1.2, the
+  licence of ITC'99; each of those folders holds `LICENSE` and `NOTICE`.
 
 Check a copy of the release with:
 
@@ -66,11 +66,10 @@ Both are variants of
 [`s27.v`](release/v1.3/circuits/s27/trojan_free/s27.v); see
 [`circuits/s27/README.md`](release/v1.3/circuits/s27/README.md) for the list.
 
-The release has 1,053 Verilog files (27 Trojan-free, 1,026 Trojan-inserted) and
-3,078 Trojan-inserted netlists, all on the 27 ISCAS-89 circuits (names starting
-with `s`). The 722 variants on the 19 ITC'99 circuits (names starting with
-`b`) have labels and witnesses but no Verilog or netlists, for the licence
-reason given in `LICENSE-DATA`.
+The release has 1,794 Verilog files (46 Trojan-free, 1,748 Trojan-inserted) and
+5,244 Trojan-inserted netlists. The ITC'99 circuits (names starting with `b`)
+are under EUPL-1.2, as given in `LICENSE-DATA`; the ISCAS-89 circuits (names
+starting with `s`) under CC BY 4.0 for the inserted Trojan logic.
 
 Versions 1.1-draft and 1.2 had the same files in other layouts. They are kept
 at the git tags `v1.1-draft` and `v1.2`.
@@ -188,7 +187,10 @@ not by `htbench validate`.
 ## Licence and citation
 
 The code is under the MIT licence (`LICENSE`). The benchmark data is under
-CC BY 4.0 (`LICENSE-DATA`); host circuits keep their upstream terms, which that
-file lists. To cite the benchmark, use `CITATION.cff` or the DOI
+CC BY 4.0 (`LICENSE-DATA`), except the Verilog and netlist files of the ITC'99
+circuits, which are under EUPL-1.2 (`LICENSE` and `NOTICE` in each of those
+circuit folders); host circuits keep their upstream terms, which
+`LICENSE-DATA` lists. If you use the ITC'99 circuits, also cite Corno, Sonza
+Reorda and Squillero, IEEE Design & Test of Computers 17(3), 2000. To cite the benchmark, use `CITATION.cff` or the DOI
 [10.5281/zenodo.24525130](https://doi.org/10.5281/zenodo.24525130), which always
 points to the latest version on Zenodo.
