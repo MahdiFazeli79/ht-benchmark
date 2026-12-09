@@ -16,9 +16,10 @@ Output tree (--out):
   data/samples/<sample_id>/flow_labels/<flow_id>/label.json, netlist.v,
       witness.vec, power_up_state.json
 
-From v1.2 the published release is regrouped per circuit by reorganize_release.py
-(circuits/<host>/trojan_free, circuits/<host>/trojan_inserted/<variant>/<flow_id>);
---check reads either layout from the "layout" field of MANIFEST.json.
+The published release is regrouped afterwards: v1.2 per circuit by reorganize_release.py,
+v1.3 HDL first by hdl_first_release.py (circuits/<host>/trojan_free/<host>.v,
+circuits/<host>/trojan_inserted/<sample_id>.v, circuits/<host>/synthesis/ for netlists and labels).
+--check reads the layout from the "layout" field of MANIFEST.json.
 
 Usage:
   python tools/htbench/export_release.py --twins T --campaign C --out OUT
@@ -39,7 +40,9 @@ SCHEMA_VERSION = "1.1-draft"
 FLOW_DIR = {"LL": "ll", "Y_sat": "Y_sat", "Y_seq": "Y_seq"}
 CONTAINER_ROOT = "/foss/designs/outputs/"
 # Upstream terms of the host circuits, checked 25 Nov 2026. EUPL-1.2 is copyleft and CC-BY-4.0 is not one of its
-# compatible licences, so netlists and RTL derived from ITC'99 hosts are not redistributed (decision 25 Nov 2026).
+# compatible licences, so the v1.1-draft export wrote ITC'99 hosts as labels only (--labels-only-family ITC99,
+# decision 25 Nov 2026). From v1.3 the ITC'99 Verilog and netlists are added under EUPL-1.2 by add_itc99_hdl.py
+# (decision 9 Dec 2026).
 UPSTREAM = {
     "ITC99": {"license": "EUPL-1.2", "license_url": "https://github.com/cad-polito-it/I99T"},
     "ISCAS89": {"license": "NOASSERTION", "license_url": None,
@@ -407,15 +410,31 @@ def check(root):
     root = Path(root)
     man = json.loads((root / "MANIFEST.json").read_text())
     labels_only_hosts = set(man["labels_only_hosts"])
-    # v1.1-draft is by_sample (data/samples/<sample_id>/flow_labels/<flow_id>, golden/<host>); from v1.2 the
-    # release is by_circuit (circuits/<host>/trojan_inserted/<variant>/<flow_id>, circuits/<host>/trojan_free).
-    by_circuit = man.get("layout") == "by_circuit"
+    # v1.1-draft is by_sample (data/samples/<sample_id>/flow_labels/<flow_id>, golden/<host>); v1.2 is by_circuit
+    # (circuits/<host>/trojan_inserted/<variant>/<flow_id>, circuits/<host>/trojan_free); from v1.3 the release is
+    # hdl_first (circuits/<host>/{trojan_free/<host>.v, trojan_inserted/<sample_id>.v}, synthesis/ for the rest).
+    layout = man.get("layout", "by_sample")
+    if layout not in ("by_sample", "by_circuit", "hdl_first"):
+        print(f"unknown layout {layout}")
+        return 1
 
     def sample_dir(flow_dir):
-        return flow_dir.parent if by_circuit else flow_dir.parent.parent
+        return flow_dir.parent.parent if layout == "by_sample" else flow_dir.parent
 
     def golden_dir(host):
-        return root / "circuits" / host / "trojan_free" if by_circuit else root / "golden" / host
+        return {"by_sample": root / "golden" / host,
+                "by_circuit": root / "circuits" / host / "trojan_free",
+                "hdl_first": root / "circuits" / host / "synthesis" / "trojan_free"}[layout]
+
+    def sample_rtl(flow_dir, L):
+        if layout == "hdl_first":
+            return root / "circuits" / L["host_id"] / "trojan_inserted" / f"{L['sample_id']}.v"
+        return sample_dir(flow_dir) / "rtl.v"
+
+    def golden_rtl(host):
+        if layout == "hdl_first":
+            return root / "circuits" / host / "trojan_free" / f"{host}.v"
+        return golden_dir(host) / "rtl.v"
     fails = collections.defaultdict(list)
     idx = jl(root / "labels.jsonl")
     flows = {f["flow_id"] for f in json.loads((root / "flows.json").read_text())}
@@ -429,7 +448,7 @@ def check(root):
         sj = sample_dir(d) / "sample.json"
         if not sj.exists() or json.loads(sj.read_text())["sample_id"] != L["sample_id"]:
             fails["sample.json missing or for another sample"].append(key)
-        if by_circuit and (d.parent.parent.parent.name != L["host_id"] or d.name != L["flow_id"]):
+        if layout != "by_sample" and (x["path"].split("/")[1] != L["host_id"] or d.name != L["flow_id"]):
             fails["label stored under the wrong circuit or flow folder"].append(key)
         if key in seen:
             fails["duplicate label"].append(key)
@@ -445,7 +464,8 @@ def check(root):
             fails["excluded host present"].append(key)
         if L["host_id"] in labels_only_hosts:
             sd = sample_dir(d)
-            if (d / "netlist.v").exists() or (sd / "rtl.v").exists() or golden_dir(L["host_id"]).exists():
+            if ((d / "netlist.v").exists() or sample_rtl(d, L).exists() or golden_dir(L["host_id"]).exists()
+                    or golden_rtl(L["host_id"]).exists()):
                 fails["netlist or RTL shipped for a labels-only host"].append(key)
         else:
             nl = d / "netlist.v"
@@ -456,8 +476,10 @@ def check(root):
             g = golden_dir(L["host_id"]) / L["netlists"]["golden_flow_id"] / "netlist.v"
             if not g.exists() or sha256(g) != L["netlists"]["golden_sha256"]:
                 fails["golden missing or hash mismatch"].append(key)
-            if not (sample_dir(d) / "rtl.v").exists():
+            if not sample_rtl(d, L).exists():
                 fails["rtl missing"].append(key)
+            if not golden_rtl(L["host_id"]).exists():
+                fails["Trojan-free rtl missing"].append(key)
         same = L["netlists"]["trojan_sha256"] == L["netlists"]["golden_sha256"]
         if L["netlists"]["identical"] != same:
             fails["R14 identical flag disagrees with hashes"].append(key)
