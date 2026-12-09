@@ -19,7 +19,7 @@ Output tree (--out):
 The published release is regrouped afterwards: v1.2 per circuit by reorganize_release.py,
 v1.3 HDL first by hdl_first_release.py (circuits/<host>/trojan_free/<host>.v,
 circuits/<host>/trojan_inserted/<sample_id>.v, circuits/<host>/synthesis/ for netlists and labels).
---check reads the layout from the "layout" field of MANIFEST.json.
+--check reads the layout from the "layout" field of MANIFEST.json (in labels/ from v1.4; run it on the repository root).
 
 Usage:
   python tools/htbench/export_release.py --twins T --campaign C --out OUT
@@ -408,13 +408,18 @@ def recompute_tier(L):
 
 def check(root):
     root = Path(root)
-    man = json.loads((root / "MANIFEST.json").read_text())
+    # From v1.4 the release is the repository itself: circuits/ at the top, the index files in labels/.
+    meta = root / "labels" if (root / "labels" / "MANIFEST.json").exists() else root
+    man = json.loads((meta / "MANIFEST.json").read_text())
     labels_only_hosts = set(man["labels_only_hosts"])
     # v1.1-draft is by_sample (data/samples/<sample_id>/flow_labels/<flow_id>, golden/<host>); v1.2 is by_circuit
     # (circuits/<host>/trojan_inserted/<variant>/<flow_id>, circuits/<host>/trojan_free); from v1.3 the release is
     # hdl_first (circuits/<host>/{trojan_free/<host>.v, trojan_inserted/<sample_id>.v}, synthesis/ for the rest).
+    # v1.4 (repo_root) keeps the hdl_first circuit folders at the top of the repository.
     layout = man.get("layout", "by_sample")
-    if layout not in ("by_sample", "by_circuit", "hdl_first"):
+    if layout == "repo_root":
+        layout = "hdl_first"
+    elif layout not in ("by_sample", "by_circuit", "hdl_first"):
         print(f"unknown layout {layout}")
         return 1
 
@@ -436,8 +441,8 @@ def check(root):
             return root / "circuits" / host / "trojan_free" / f"{host}.v"
         return golden_dir(host) / "rtl.v"
     fails = collections.defaultdict(list)
-    idx = jl(root / "labels.jsonl")
-    flows = {f["flow_id"] for f in json.loads((root / "flows.json").read_text())}
+    idx = jl(meta / "labels.jsonl")
+    flows = {f["flow_id"] for f in json.loads((meta / "flows.json").read_text())}
     tiers = collections.Counter()
     mixed = collections.Counter()
     seen = set()
@@ -506,7 +511,8 @@ def check(root):
     # net names (\\:126$func$/foss/.../b13.v:169$1.$result) and renaming nets would change the netlists that were proved.
     personal, container = re.compile(rb"/Users/|/home/"), re.compile(rb"/foss/")
     verilog_with_container_path = 0
-    for p in root.rglob("*"):
+    data_files = sorted(p for d in ([root / "circuits", meta] if meta != root else [root]) for p in d.rglob("*"))
+    for p in data_files:
         if not p.is_file():
             continue
         data = p.read_bytes()
@@ -519,7 +525,7 @@ def check(root):
                 fails["container path in non-Verilog file"].append(str(p.relative_to(root)))
     # manifest integrity
     listed = {f["path"]: f for f in man["files"]}
-    for p in root.rglob("*"):
+    for p in data_files:
         if p.is_file() and p.name != "MANIFEST.json":
             rel = str(p.relative_to(root))
             if rel not in listed:

@@ -8,7 +8,7 @@ from htbench import pilot as P
 from htbench import insertion as I
 
 SCHEMA = Draft202012Validator(json.loads(
-    (Path(__file__).resolve().parents[1] / "spec" / "schemas" / "trojan_manifest.schema.json").read_text()))
+    (Path(__file__).resolve().parents[2] / "docs" / "spec" / "schemas" / "trojan_manifest.schema.json").read_text()))
 
 
 def _result():

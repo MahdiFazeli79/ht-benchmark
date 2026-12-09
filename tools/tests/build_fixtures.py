@@ -1,11 +1,11 @@
-"""Generate the test fixtures under tests/fixtures/ (spec §12).
+"""Generate the test fixtures under tools/tests/fixtures/ (spec §12).
 
 Each sample carries a REAL extracted dfg_rtl.json (so resolve/roundtrip run on
 genuine data), an authored manifest/labels, and line ranges computed from the
 actual clean/infected diff so R6 holds by construction. Fixtures are RTL-only;
 full-mode netlist fixtures arrive with the Phase-0.3 spike.
 
-Run:  PYTHONPATH=tools python tests/build_fixtures.py
+Run:  PYTHONPATH=tools python tools/tests/build_fixtures.py
 """
 from __future__ import annotations
 

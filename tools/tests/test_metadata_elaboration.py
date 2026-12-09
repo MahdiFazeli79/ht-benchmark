@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator
 from htbench import elaborate
 
 SCHEMA = Draft202012Validator(json.loads(
-    (Path(__file__).resolve().parents[1] / "spec" / "schemas" / "metadata.schema.json").read_text()))
+    (Path(__file__).resolve().parents[2] / "docs" / "spec" / "schemas" / "metadata.schema.json").read_text()))
 
 BASE = {
     "sample_id": "x", "n_nodes_rtl": 10, "n_edges_rtl": 9, "n_cells_netlist": None,
