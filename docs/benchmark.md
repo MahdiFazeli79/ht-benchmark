@@ -1,7 +1,8 @@
-# TROVE flow-labelled release, v1.3
+# TROVE flow-labelled release, v1.4
 
-This folder holds the flow-labelled Trojan population defined in
-`spec/DRAFT-flow-labels-v1.1-2026-11-23.md`. The spec is a draft, so the tier
+This page describes the benchmark: the folders `circuits/` and `labels/` at the
+top of the repository. The labels are defined in
+`docs/spec/DRAFT-flow-labels-v1.1-2026-11-23.md`. The spec is a draft, so the tier
 definitions can still change.
 
 Each circuit has one folder. At its top are the HDL files of both versions:
@@ -10,32 +11,33 @@ Netlists, labels and witnesses are one level down, in `synthesis/`. Each
 circuit folder also has a `README.md` with one row per variant: its class, its
 Trojan and its label after each synthesis flow.
 
-v1.3 has the data of v1.1-draft and v1.2, with the same bytes for every file
-those releases had; only the folders and the names of the HDL files changed
-(`rtl.v` became `<host>.v` and `<sample_id>.v`). New in v1.3: the Verilog and
-netlists of the 19 ITC'99 circuits, under EUPL-1.2 (see below). The earlier
-layouts are kept at the git tags `v1.1-draft` and `v1.2`.
+v1.4 has the same files as v1.3, with the same bytes. Only their place
+changed: `release/v1.3/circuits/` became `circuits/`, and the four index files
+moved from `release/v1.3/` to `labels/`. v1.3 had the data of v1.1-draft and
+v1.2 with the same bytes, renamed the HDL files (`rtl.v` became `<host>.v` and
+`<sample_id>.v`) and added the Verilog and netlists of the 19 ITC'99 circuits
+under EUPL-1.2 (see below). Each version is kept at its git tag.
 
-## Layout of `v1.3/`
+## Layout
 
 ```
-v1.3/
+labels/
   labels.jsonl  flows.json  hosts.json  MANIFEST.json
-  circuits/<host>/
-    README.md                              one row per variant, with its labels
-    trojan_free/
-      <host>.v                             Verilog of the circuit, no Trojan
-    trojan_inserted/
-      <host>__<variant>.v                  Verilog with the Trojan inserted, 38 per circuit
-    synthesis/
-      trojan_free/<flow_id>/netlist.v      Trojan-free netlist after that flow
-      trojan_inserted/<variant>/
-        sample.json                        Trojan class, sub-variant, parameters
-        <flow_id>/
-          netlist.v                        Trojan-inserted netlist after that flow
-          label.json                       the label of that netlist (spec section 4)
-          witness.vec                      input vectors, one line per clock cycle (FUNCTIONAL records)
-          power_up_state.json              power-up values of flops without reset (grade power_up_only)
+circuits/<host>/
+  README.md                              one row per variant, with its labels
+  trojan_free/
+    <host>.v                             Verilog of the circuit, no Trojan
+  trojan_inserted/
+    <host>__<variant>.v                  Verilog with the Trojan inserted, 38 per circuit
+  synthesis/
+    trojan_free/<flow_id>/netlist.v      Trojan-free netlist after that flow
+    trojan_inserted/<variant>/
+      sample.json                        Trojan class, sub-variant, parameters
+      <flow_id>/
+        netlist.v                        Trojan-inserted netlist after that flow
+        label.json                       the label of that netlist (spec section 4)
+        witness.vec                      input vectors, one line per clock cycle (FUNCTIONAL records)
+        power_up_state.json              power-up values of flops without reset (grade power_up_only)
 ```
 
 Each `label.json` compares `synthesis/trojan_inserted/<variant>/<flow_id>/netlist.v`
@@ -52,7 +54,7 @@ of the register onto output G17.
 | `labels.jsonl` | One line per (sample, flow): tier, grade, flags and the folder of the record. |
 | `flows.json` | The synthesis flows, with tool versions and script hashes. |
 | `hosts.json` | Ports, clock, reset, upstream licence and distribution mode of each host. |
-| `MANIFEST.json` | SHA-256 and size of every file. |
+| `MANIFEST.json` | SHA-256 and size of every file under `circuits/` and `labels/`. |
 
 ## Size
 
@@ -77,11 +79,11 @@ leaves it inert. The tier in each label records the outcome per flow:
 | Y_sat | 874 | 0 | 782 | 92 | 0 |
 | Y_seq | 848 | 26 | 817 | 46 | 11 (9 host_perturbation, 2 undecided) |
  For example,
-[`s27__lt6_ring.v`](v1.3/circuits/s27/trojan_inserted/s27__lt6_ring.v)
+[`s27__lt6_ring.v`](../circuits/s27/trojan_inserted/s27__lt6_ring.v)
 is a live twin and
-[`s27__t4_seq_sat.v`](v1.3/circuits/s27/trojan_inserted/s27__t4_seq_sat.v)
+[`s27__t4_seq_sat.v`](../circuits/s27/trojan_inserted/s27__t4_seq_sat.v)
 a decoy of the circuit
-[`s27.v`](v1.3/circuits/s27/trojan_free/s27.v).
+[`s27.v`](../circuits/s27/trojan_free/s27.v).
 
 The sample id used in the file names, `labels.jsonl` and `sample.json` is
 `<host>__<variant>`, for example `s27__lt6_ring`.
@@ -135,7 +137,7 @@ this as `NOASSERTION`.
 ## Checking the release
 
 ```
-python tools/htbench/export_release.py --check release/v1.3
+python tools/htbench/export_release.py --check .
 ```
 
 The check recomputes each tier from the stored evidence with the decision

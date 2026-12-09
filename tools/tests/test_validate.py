@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator
 from htbench import validate
 
 FX = Path(__file__).resolve().parent / "fixtures"
-SPEC = Path(__file__).resolve().parents[1] / "spec"
+SPEC = Path(__file__).resolve().parents[2] / "docs" / "spec"
 
 
 def _errs(sid):

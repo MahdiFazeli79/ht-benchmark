@@ -19,7 +19,7 @@ from . import resolve as R
 from . import hw2vec_compat as HW
 
 _REPO = Path(__file__).resolve().parents[2]          # ht-bench/
-_SPEC = _REPO / "spec"
+_SPEC = _REPO / "docs" / "spec"
 
 
 def _load(p: Path):

@@ -129,9 +129,9 @@ def test_drive_to_state_does_not_regress_committed_accepts():
     # §4 regression gate: every previously-accepted sample (pilot 1 + batch 2, all
     # combinational input-vector witnesses) must still accept via the degenerate path.
     import glob
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     n = ok = 0
-    for sd in sorted(glob.glob(str(root / "batch2_out/*/")) + glob.glob(str(root / "pilot_out/*/"))):
+    for sd in sorted(glob.glob(str(root / "archive/runs/batch2_out/*/")) + glob.glob(str(root / "archive/runs/pilot_out/*/"))):
         man = Path(sd, "trojan_manifest.json")
         if not man.exists():
             continue
