@@ -10,6 +10,7 @@ python tools/htbench/export_release.py --check .
 | Path | Content |
 |---|---|
 | `htbench/export_release.py` | writes a release from the campaign outputs and checks one (`--check`) |
+| `htbench/circuit_sizes.py` | counts ports, flip-flops and cells of each Trojan-free netlist; writes the size table in `README.md` |
 | `htbench/reorganize_release.py`, `hdl_first_release.py`, `add_itc99_hdl.py`, `repo_root_release.py` | the steps from v1.1-draft to v1.4; each copies files byte for byte and verifies the hashes |
 | `htbench/validate.py`, `resolve.py`, `extract.py`, `roundtrip.py`, `hw2vec_compat.py` | sample-schema validator, label resolver, reference extractor and round-trip gate of the v1.0 sample contract |
 | `htbench/insertion.py`, `gauntlet.py`, `pilot.py`, `cost_guard.py` | the earlier LLM insertion pipeline (its runs are in `archive/runs/`) |
