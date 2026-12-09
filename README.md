@@ -5,7 +5,7 @@
 A canonical, synthesis-verified, **dual-abstraction** hardware-Trojan benchmark
 with **generation-time ground truth**. This repository holds the sample-schema
 contract, the `htbench` enforcement package, and the first data release: the
-flow-labelled Trojan population (TROVE, v1.2) under `release/`. The LLM
+flow-labelled Trojan population (TROVE, v1.3) under `release/`. The LLM
 insertion engine and the production extractor are later work units.
 
 The one rule the whole project protects: **ground truth is recorded at the
@@ -13,24 +13,24 @@ moment of insertion, never reconstructed afterward by keyword heuristics.**
 
 ## Get the benchmark
 
-The data is in `release/v1.2/`, one folder per circuit. Start with
-`release/README.md`, which describes the layout, the tiers and the known
-limits, and with `release/v1.2/labels.jsonl`, which has one line per
-(sample, flow).
+The data is in `release/v1.3/circuits/`, one folder per circuit. Each circuit
+folder has the Verilog of the Trojan-free circuit, the Verilog of its 38
+Trojan-inserted variants, and a `README.md` with the label of every variant.
+`release/README.md` describes the layout, the tiers and the known limits.
 
 - 46 circuits (27 ISCAS-89, 19 ITC'99). Each circuit has one Trojan-free
   design and 38 Trojan-inserted variants (19 live twins and 19 decoys):
   1,748 variants, synthesized with three flows, 5,244 label records.
 - Each record states whether the Trojan is functional, inert or removed after
   synthesis, with the equivalence proof and the witness behind the label.
-- The 27 ISCAS-89 circuits come with netlists and RTL. The 19 ITC'99 circuits
-  come with labels, netlist hashes and witnesses only, because ITC'99 is
-  licensed under EUPL-1.2.
+- All 46 circuits come with Verilog and netlists for both versions. The
+  Verilog and netlists of the 19 ITC'99 circuits are under EUPL-1.2, the
+  licence of ITC'99; each of those folders holds `LICENSE` and `NOTICE`.
 
 Check a copy of the release with:
 
 ```bash
-python tools/htbench/export_release.py --check release/v1.2
+python tools/htbench/export_release.py --check release/v1.3
 ```
 
 The label definitions are in `spec/DRAFT-flow-labels-v1.1-2026-11-23.md`. That
@@ -38,35 +38,41 @@ spec is a draft, so tiers can still change.
 
 ## Where are the Trojan-free and Trojan-inserted designs?
 
-Each circuit has its own folder, `release/v1.2/circuits/<host>/`, with both
-versions side by side:
+Each circuit has its own folder, `release/v1.3/circuits/<host>/`, with both
+versions side by side. For s27:
+
+```
+release/v1.3/circuits/s27/
+  README.md                        38 rows: variant, class, Trojan, label per flow
+  trojan_free/s27.v                Trojan-free Verilog
+  trojan_inserted/s27__lt6_ring.v  Trojan-inserted Verilog (38 files)
+  synthesis/                       netlists, labels and witnesses for both versions
+```
 
 | Path | Content |
 |---|---|
-| `circuits/<host>/trojan_free/rtl.v` | host RTL without a Trojan |
-| `circuits/<host>/trojan_free/<flow_id>/netlist.v` | Trojan-free netlist after that synthesis flow |
-| `circuits/<host>/trojan_inserted/<variant>/rtl.v` | host RTL with the Trojan inserted |
-| `circuits/<host>/trojan_inserted/<variant>/sample.json` | Trojan class, sub-variant, parameters |
-| `circuits/<host>/trojan_inserted/<variant>/<flow_id>/netlist.v` | Trojan-inserted netlist after that flow |
-| `circuits/<host>/trojan_inserted/<variant>/<flow_id>/label.json` | the label for that netlist |
+| `circuits/<host>/trojan_free/<host>.v` | Verilog of the circuit without a Trojan |
+| `circuits/<host>/trojan_inserted/<host>__<variant>.v` | Verilog with the Trojan inserted |
+| `circuits/<host>/synthesis/trojan_free/<flow_id>/netlist.v` | Trojan-free netlist after that synthesis flow |
+| `circuits/<host>/synthesis/trojan_inserted/<variant>/<flow_id>/netlist.v` | Trojan-inserted netlist after that flow |
+| `circuits/<host>/synthesis/trojan_inserted/<variant>/<flow_id>/label.json` | the label for that netlist |
 
 Variant names say which class a design belongs to. `lt…` is a live twin
 (positive class), for example
-[`circuits/s27/trojan_inserted/lt6_ring`](release/v1.2/circuits/s27/trojan_inserted/lt6_ring).
+[`s27__lt6_ring.v`](release/v1.3/circuits/s27/trojan_inserted/s27__lt6_ring.v).
 `t…` is a decoy (negative class), for example
-[`circuits/s27/trojan_inserted/t4_seq_sat`](release/v1.2/circuits/s27/trojan_inserted/t4_seq_sat).
-Both are compared against
-[`circuits/s27/trojan_free`](release/v1.2/circuits/s27/trojan_free).
+[`s27__t4_seq_sat.v`](release/v1.3/circuits/s27/trojan_inserted/s27__t4_seq_sat.v).
+Both are variants of
+[`s27.v`](release/v1.3/circuits/s27/trojan_free/s27.v); see
+[`circuits/s27/README.md`](release/v1.3/circuits/s27/README.md) for the list.
 
-The release has 3,078 Trojan-inserted netlists and 1,026 Trojan-inserted RTL
-files, all on the 27 ISCAS-89 circuits (names starting with `s`). The 722
-variants on the 19 ITC'99 circuits (names starting with `b`) have labels and
-witnesses but no `rtl.v`, `netlist.v` or `trojan_free/` folder, for the
-licence reason given in `LICENSE-DATA`.
+The release has 1,794 Verilog files (46 Trojan-free, 1,748 Trojan-inserted) and
+5,244 Trojan-inserted netlists. The ITC'99 circuits (names starting with `b`)
+are under EUPL-1.2, as given in `LICENSE-DATA`; the ISCAS-89 circuits (names
+starting with `s`) under CC BY 4.0 for the inserted Trojan logic.
 
-Version 1.1-draft had the same files in another layout (one folder per sample,
-Trojan-free designs in a separate `golden/` folder). It is kept at the git tag
-`v1.1-draft`.
+Versions 1.1-draft and 1.2 had the same files in other layouts. They are kept
+at the git tags `v1.1-draft` and `v1.2`.
 
 ## What is in here
 
@@ -181,7 +187,10 @@ not by `htbench validate`.
 ## Licence and citation
 
 The code is under the MIT licence (`LICENSE`). The benchmark data is under
-CC BY 4.0 (`LICENSE-DATA`); host circuits keep their upstream terms, which that
-file lists. To cite the benchmark, use `CITATION.cff` or the DOI
+CC BY 4.0 (`LICENSE-DATA`), except the Verilog and netlist files of the ITC'99
+circuits, which are under EUPL-1.2 (`LICENSE` and `NOTICE` in each of those
+circuit folders); host circuits keep their upstream terms, which
+`LICENSE-DATA` lists. If you use the ITC'99 circuits, also cite Corno, Sonza
+Reorda and Squillero, IEEE Design & Test of Computers 17(3), 2000. To cite the benchmark, use `CITATION.cff` or the DOI
 [10.5281/zenodo.24525130](https://doi.org/10.5281/zenodo.24525130), which always
 points to the latest version on Zenodo.
