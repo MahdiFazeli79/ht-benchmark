@@ -58,6 +58,66 @@ The specification is a draft, so tiers can still change.
 [`docs/benchmark.md`](docs/benchmark.md) lists the tiers, the counts per flow
 and the known limits.
 
+## Circuit sizes
+
+Size of the Trojan-free netlist of each circuit under the three flows, in
+cells of the SkyWater sky130 library, largest first. The largest circuit is
+b17, with 16,473 cells and 1,336 flip-flops under LL; the smallest is s27.
+Y_seq removes registers it proves redundant, so its counts can be much lower,
+as for b17. Inputs and outputs are bits, with clock and reset counted as
+inputs. The table is written by `python tools/htbench/circuit_sizes.py . --readme`.
+
+<!-- circuit-sizes:start -->
+| Circuit | Family | Inputs | Outputs | Flip-flops (LL / Y_sat / Y_seq) | Cells (LL / Y_sat / Y_seq) |
+|---|---|--:|--:|--:|--:|
+| [`b17`](circuits/b17/) | ITC'99 | 39 | 97 | 1,336 / 1,336 / 585 | 16,473 / 17,029 / 6,813 |
+| [`b22`](circuits/b22/) | ITC'99 | 34 | 22 | 703 / 710 / 611 | 10,670 / 10,574 / 10,416 |
+| [`b21`](circuits/b21/) | ITC'99 | 34 | 22 | 490 / 495 / 429 | 7,144 / 6,839 / 6,864 |
+| [`b20`](circuits/b20/) | ITC'99 | 34 | 22 | 490 / 495 / 429 | 6,863 / 7,015 / 6,804 |
+| [`b15`](circuits/b15/) | ITC'99 | 38 | 70 | 424 / 424 / 422 | 5,412 / 5,491 / 5,643 |
+| [`b14`](circuits/b14/) | ITC'99 | 34 | 54 | 245 / 248 / 215 | 3,123 / 3,258 / 3,105 |
+| [`s13207`](circuits/s13207/) | ISCAS-89 | 33 | 121 | 225 / 212 / 193 | 951 / 883 / 753 |
+| [`b12`](circuits/b12/) | ITC'99 | 7 | 6 | 121 / 121 / 121 | 900 / 906 / 901 |
+| [`s5378`](circuits/s5378/) | ISCAS-89 | 37 | 49 | 162 / 162 / 148 | 885 / 863 / 743 |
+| [`s15850`](circuits/s15850/) | ISCAS-89 | 16 | 87 | 157 / 128 / 128 | 705 / 550 / 497 |
+| [`s9234_1`](circuits/s9234_1/) | ISCAS-89 | 38 | 39 | 135 / 130 / 129 | 684 / 636 / 710 |
+| [`s1423`](circuits/s1423/) | ISCAS-89 | 19 | 5 | 74 / 74 / 73 | 441 / 448 / 430 |
+| [`b05`](circuits/b05/) | ITC'99 | 3 | 36 | 34 / 34 / 34 | 368 / 356 / 335 |
+| [`b11`](circuits/b11/) | ITC'99 | 9 | 6 | 31 / 31 / 31 | 365 / 360 / 363 |
+| [`b04`](circuits/b04/) | ITC'99 | 13 | 8 | 66 / 66 / 66 | 339 / 324 / 297 |
+| [`s1238`](circuits/s1238/) | ISCAS-89 | 16 | 14 | 18 / 18 / 18 | 310 / 333 / 323 |
+| [`s1488`](circuits/s1488/) | ISCAS-89 | 10 | 19 | 6 / 6 / 6 | 303 / 323 / 322 |
+| [`s1494`](circuits/s1494/) | ISCAS-89 | 10 | 19 | 6 / 6 / 6 | 297 / 317 / 328 |
+| [`s1196`](circuits/s1196/) | ISCAS-89 | 16 | 14 | 18 / 18 / 18 | 295 / 303 / 304 |
+| [`b07`](circuits/b07/) | ITC'99 | 3 | 8 | 43 / 43 / 38 | 294 / 287 / 244 |
+| [`b13`](circuits/b13/) | ITC'99 | 12 | 10 | 65 / 65 / 62 | 252 / 273 / 232 |
+| [`s838_1`](circuits/s838_1/) | ISCAS-89 | 36 | 1 | 32 / 32 / 32 | 197 / 200 / 207 |
+| [`s820`](circuits/s820/) | ISCAS-89 | 20 | 19 | 5 / 5 / 5 | 157 / 147 / 153 |
+| [`b03`](circuits/b03/) | ITC'99 | 6 | 4 | 30 / 30 / 21 | 152 / 150 / 65 |
+| [`s832`](circuits/s832/) | ISCAS-89 | 20 | 19 | 5 / 5 / 5 | 151 / 153 / 160 |
+| [`b10`](circuits/b10/) | ITC'99 | 13 | 6 | 17 / 17 / 17 | 138 / 123 / 127 |
+| [`s641`](circuits/s641/) | ISCAS-89 | 37 | 23 | 17 / 15 / 14 | 138 / 113 / 95 |
+| [`s713`](circuits/s713/) | ISCAS-89 | 37 | 23 | 17 / 15 / 14 | 138 / 113 / 94 |
+| [`b09`](circuits/b09/) | ITC'99 | 3 | 1 | 28 / 28 / 28 | 132 / 118 / 127 |
+| [`s510`](circuits/s510/) | ISCAS-89 | 21 | 7 | 6 / 6 / 6 | 131 / 133 / 134 |
+| [`b08`](circuits/b08/) | ITC'99 | 11 | 4 | 21 / 21 / 21 | 113 / 109 / 122 |
+| [`s526`](circuits/s526/) | ISCAS-89 | 5 | 6 | 21 / 21 / 21 | 111 / 107 / 91 |
+| [`s444`](circuits/s444/) | ISCAS-89 | 5 | 6 | 21 / 21 / 21 | 110 / 109 / 96 |
+| [`s400`](circuits/s400/) | ISCAS-89 | 5 | 6 | 21 / 21 / 21 | 109 / 110 / 101 |
+| [`s526n`](circuits/s526n/) | ISCAS-89 | 5 | 6 | 21 / 21 / 21 | 108 / 110 / 94 |
+| [`s382`](circuits/s382/) | ISCAS-89 | 5 | 6 | 21 / 21 / 21 | 107 / 109 / 105 |
+| [`s420_1`](circuits/s420_1/) | ISCAS-89 | 20 | 1 | 16 / 16 / 16 | 92 / 93 / 100 |
+| [`s344`](circuits/s344/) | ISCAS-89 | 11 | 11 | 15 / 15 / 15 | 85 / 98 / 90 |
+| [`s349`](circuits/s349/) | ISCAS-89 | 11 | 11 | 15 / 15 / 15 | 85 / 97 / 88 |
+| [`s386`](circuits/s386/) | ISCAS-89 | 9 | 7 | 6 / 6 / 6 | 80 / 80 / 78 |
+| [`s298`](circuits/s298/) | ISCAS-89 | 5 | 6 | 14 / 14 / 14 | 72 / 71 / 65 |
+| [`s208_1`](circuits/s208_1/) | ISCAS-89 | 12 | 1 | 8 / 8 / 8 | 45 / 43 / 46 |
+| [`b06`](circuits/b06/) | ITC'99 | 4 | 6 | 8 / 8 / 8 | 43 / 42 / 42 |
+| [`b01`](circuits/b01/) | ITC'99 | 4 | 2 | 5 / 5 / 5 | 31 / 33 / 34 |
+| [`b02`](circuits/b02/) | ITC'99 | 3 | 1 | 4 / 4 / 4 | 19 / 18 / 20 |
+| [`s27`](circuits/s27/) | ISCAS-89 | 6 | 1 | 3 / 3 / 3 | 14 / 14 / 14 |
+<!-- circuit-sizes:end -->
+
 ## How the benchmark follows from the paper
 
 TROVE is built on the findings of the paper *What Synthesis Leaves of a
