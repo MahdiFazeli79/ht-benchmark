@@ -1,0 +1,31 @@
+Notice for the files of circuit b17 in this folder
+=====================================
+
+Original work: ITC'99 benchmark b17, from the I99T benchmark set of the CAD
+Group of Politecnico di Torino (https://github.com/cad-polito-it/I99T), licensed under the European Union
+Public Licence v. 1.2 (EUPL-1.2). I99T distributes b17 as RT-level VHDL and
+gate-level netlists.
+
+Benchmark: F. Corno, M. Sonza Reorda and G. Squillero, "RT-level ITC'99
+benchmarks and first ATPG results", IEEE Design & Test of Computers, 17(3),
+pp. 44-53, 2000, doi:10.1109/54.867894.
+
+Modifications, made by Mahdi Fazeli in November 2026 for the TROVE benchmark
+and first distributed here on 2026-12-09:
+
+- trojan_free/b17.v: the circuit written as Verilog by Yosys 0.70
+  (module b17_core) inside a wrapper module b17 with the original
+  ports.
+- trojan_inserted/b17__<variant>.v: the same Verilog with a hardware
+  Trojan inserted in the wrapper module, 38 variants.
+- synthesis/**/netlist.v: gate-level netlists of these files after three
+  synthesis flows (see flows.json in the release folder).
+
+Licence: the Verilog and netlist files (*.v) in this folder, including the
+inserted Trojan logic, are distributed under EUPL-1.2, whose text is in the
+file LICENSE in this folder. The source of the original work is available at
+https://github.com/cad-polito-it/I99T.
+
+The other files in this folder (README.md, sample.json, label.json,
+witness.vec, power_up_state.json) are benchmark data under CC BY 4.0, as
+described in LICENSE-DATA at the top of the repository.

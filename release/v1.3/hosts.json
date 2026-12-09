@@ -58,9 +58,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b02": {
   "family": "ITC99",
@@ -105,9 +107,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b03": {
   "family": "ITC99",
@@ -179,9 +183,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b04": {
   "family": "ITC99",
@@ -264,9 +270,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b05": {
   "family": "ITC99",
@@ -381,9 +389,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b06": {
   "family": "ITC99",
@@ -462,9 +472,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b07": {
   "family": "ITC99",
@@ -516,9 +528,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b08": {
   "family": "ITC99",
@@ -581,9 +595,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b09": {
   "family": "ITC99",
@@ -628,9 +644,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b10": {
   "family": "ITC99",
@@ -753,9 +771,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b11": {
   "family": "ITC99",
@@ -818,9 +838,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b12": {
   "family": "ITC99",
@@ -895,9 +917,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b13": {
   "family": "ITC99",
@@ -1016,9 +1040,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b14": {
   "family": "ITC99",
@@ -1168,9 +1194,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b15": {
   "family": "ITC99",
@@ -1389,9 +1417,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b17": {
   "family": "ITC99",
@@ -1652,9 +1682,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b20": {
   "family": "ITC99",
@@ -1765,9 +1797,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b21": {
   "family": "ITC99",
@@ -1878,9 +1912,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "b22": {
   "family": "ITC99",
@@ -1991,9 +2027,11 @@
   ],
   "upstream": {
    "license": "EUPL-1.2",
-   "license_url": "https://github.com/cad-polito-it/I99T"
+   "license_url": "https://github.com/cad-polito-it/I99T",
+   "note": "Verilog and netlists derived from this host are distributed under EUPL-1.2, with LICENSE and NOTICE in the circuit folder (from v1.3)"
   },
-  "distribution": "labels_only"
+  "distribution": "netlists",
+  "data_license": "EUPL-1.2"
  },
  "s1196": {
   "family": "ISCAS89",

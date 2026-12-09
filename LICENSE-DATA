@@ -21,12 +21,19 @@ circuits:
   hosts are included; the CC BY 4.0 grant applies to the inserted Trojan logic
   and the labels, and not to the underlying host circuit.
 - ITC'99 (b01 to b22): licensed under EUPL-1.2 by the CAD Group of
-  Politecnico di Torino (https://github.com/cad-polito-it/I99T). No netlist
-  or RTL derived from these hosts is distributed here; only labels, hashes,
-  witnesses and Trojan parameters are.
+  Politecnico di Torino (https://github.com/cad-polito-it/I99T). From
+  release v1.3 the Verilog and netlists derived from these hosts are
+  included, in release/v1.3/circuits/b*/. Those .v files, including the
+  Trojan logic inserted into them, are distributed under EUPL-1.2, not under
+  CC BY 4.0; each of those circuit folders holds the EUPL-1.2 text (LICENSE)
+  and a notice of the original work and the modifications (NOTICE). The other
+  files in those folders (labels, witnesses, sample descriptions, README) are
+  under CC BY 4.0 like the rest of the data. Releases v1.1-draft and v1.2
+  distributed only labels, hashes, witnesses and Trojan parameters for these
+  hosts.
 
-release/v1.1-draft/hosts.json records the upstream licence and the
-distribution mode of every host.
+release/v1.3/hosts.json records the upstream licence, the distribution mode
+and, for ITC'99, the licence of the derived files of every host.
 
 =======================================================================
 

@@ -40,7 +40,9 @@ SCHEMA_VERSION = "1.1-draft"
 FLOW_DIR = {"LL": "ll", "Y_sat": "Y_sat", "Y_seq": "Y_seq"}
 CONTAINER_ROOT = "/foss/designs/outputs/"
 # Upstream terms of the host circuits, checked 25 Nov 2026. EUPL-1.2 is copyleft and CC-BY-4.0 is not one of its
-# compatible licences, so netlists and RTL derived from ITC'99 hosts are not redistributed (decision 25 Nov 2026).
+# compatible licences, so the v1.1-draft export wrote ITC'99 hosts as labels only (--labels-only-family ITC99,
+# decision 25 Nov 2026). From v1.3 the ITC'99 Verilog and netlists are added under EUPL-1.2 by add_itc99_hdl.py
+# (decision 9 Dec 2026).
 UPSTREAM = {
     "ITC99": {"license": "EUPL-1.2", "license_url": "https://github.com/cad-polito-it/I99T"},
     "ISCAS89": {"license": "NOASSERTION", "license_url": None,

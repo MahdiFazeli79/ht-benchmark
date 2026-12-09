@@ -10,10 +10,11 @@ Netlists, labels and witnesses are one level down, in `synthesis/`. Each
 circuit folder also has a `README.md` with one row per variant: its class, its
 Trojan and its label after each synthesis flow.
 
-v1.3 has the same data as v1.1-draft and v1.2. Every data file has the same bytes;
-only the folders and the names of the HDL files changed (`rtl.v` became
-`<host>.v` and `<sample_id>.v`). The earlier layouts are kept at the git tags
-`v1.1-draft` and `v1.2`.
+v1.3 has the data of v1.1-draft and v1.2, with the same bytes for every file
+those releases had; only the folders and the names of the HDL files changed
+(`rtl.v` became `<host>.v` and `<sample_id>.v`). New in v1.3: the Verilog and
+netlists of the 19 ITC'99 circuits, under EUPL-1.2 (see below). The earlier
+layouts are kept at the git tags `v1.1-draft` and `v1.2`.
 
 ## Layout of `v1.3/`
 
@@ -87,9 +88,10 @@ The sample id used in the file names, `labels.jsonl` and `sample.json` is
 
 | | ISCAS-89 (`s…`, 27 circuits) | ITC'99 (`b…`, 19 circuits) |
 |---|---|---|
-| `trojan_free/<host>.v` and 3 netlists | yes | no |
-| `trojan_inserted/<sample_id>.v` and 3 netlists each | yes, 1,026 variants | no |
-| labels, netlist hashes, witnesses, `sample.json` | yes | yes, 722 variants |
+| `trojan_free/<host>.v` and 3 netlists | yes | yes |
+| `trojan_inserted/<sample_id>.v` and 3 netlists each | yes, 1,026 variants | yes, 722 variants |
+| labels, netlist hashes, witnesses, `sample.json` | yes | yes |
+| licence of the `.v` files | CC BY 4.0 for the Trojan logic (host: no licence stated) | EUPL-1.2 (`LICENSE` and `NOTICE` in each circuit folder) |
 
 ## Tiers
 
@@ -98,18 +100,19 @@ defined in spec section 2. Live twins are the positive class and decoys the
 negative class. No binary "is Trojan" value is stored; a detector label is
 derived from the tier (spec section 8.3).
 
-## Hosts without netlists
+## Licences of the host circuits
 
-The 19 ITC'99 hosts (b01 to b22) are distributed as labels only: label
-records, netlist hashes, witnesses and Trojan parameters, with no Verilog,
-netlist, `trojan_free/` or `trojan_inserted/` folder. ITC'99 is licensed under EUPL-1.2
-(https://github.com/cad-polito-it/I99T), which does not allow derived netlists
-to be redistributed under the CC-BY-4.0 licence of this data. `hosts.json`
-marks these hosts with `"distribution": "labels_only"`. The netlist hashes in
-each `label.json` let a rebuilt netlist be verified.
+The 19 ITC'99 circuits (b01 to b22) come from I99T
+(https://github.com/cad-polito-it/I99T), licensed under EUPL-1.2. EUPL-1.2
+lets derived work be redistributed only under EUPL-1.2, so the Verilog and
+netlist files of these circuits, Trojan logic included, are under EUPL-1.2.
+Each ITC'99 circuit folder holds the licence text (`LICENSE`) and a notice of
+the original work and the modifications (`NOTICE`). The other files are under
+CC BY 4.0. In v1.1-draft and v1.2 these circuits were distributed as labels
+only; the netlists added in v1.3 have the SHA-256 recorded in those labels.
 
-The 27 ISCAS-89 hosts ship with netlists. The original ISCAS-89 distribution
-states no licence; `hosts.json` records this as `NOASSERTION`.
+The original ISCAS-89 distribution states no licence; `hosts.json` records
+this as `NOASSERTION`.
 
 ## Known limits
 
