@@ -1,6 +1,6 @@
-# Live twins and free-start labels (24 November 2026)
+# generator: how the Trojans and labels were made (24 November 2026)
 
-Code behind `spec/NOTE-functional-tier-gauntlet-2026-11-24.md` and the v1.1 draft spec. Copied from the EDA research
+Code behind `docs/spec/NOTE-functional-tier-gauntlet-2026-11-24.md` and the v1.1 draft spec. Copied from the EDA research
 workbench, where it runs inside the Docker container; the paths in the code are container paths.
 
 | File | Workbench location | What it does |

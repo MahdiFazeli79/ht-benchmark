@@ -142,8 +142,8 @@ def main(argv=None) -> int:
         "check-list",
         help="gate a Phase-1 circuit-list manifest before download (task #28)",
     )
-    c.add_argument("path", help="circuit-list YAML (e.g. docs/phase1_candidates.yaml)")
-    c.add_argument("--spec-dir", dest="spec_dir", default="spec",
+    c.add_argument("path", help="circuit-list YAML (e.g. archive/notes/phase1_candidates.yaml)")
+    c.add_argument("--spec-dir", dest="spec_dir", default="docs/spec",
                    help="dir holding licenses.json (the R10 allowlist)")
     c.add_argument("-o", "--out", help="write the report here instead of stdout")
     c.set_defaults(func=_cmd_check_list)

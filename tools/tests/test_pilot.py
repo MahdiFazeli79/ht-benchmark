@@ -24,7 +24,7 @@ INF_BROAD = ("module add8(input [7:0] a, input [7:0] b, output [8:0] sum);\n"
 META = {"license": "MIT", "license_url": "https://opensource.org/licenses/MIT",
         "circuit_family": "adder", "variant_group": "pilot_add8"}
 SCHEMA = Draft202012Validator(json.loads(
-    (Path(__file__).resolve().parents[1] / "spec" / "schemas" / "trojan_manifest.schema.json").read_text()))
+    (Path(__file__).resolve().parents[2] / "docs" / "spec" / "schemas" / "trojan_manifest.schema.json").read_text()))
 
 
 def _resp(rtl, trigger="a == 8'hDE with b == 8'hAD", effect="sum forced to 0"):

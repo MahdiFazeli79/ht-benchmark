@@ -43,7 +43,7 @@ L_FLOOR_GROUPS_RETIRED = 25
 L_FLOOR_SAMPLES = 100
 
 
-def load_allowlist(spec_dir: str | Path = "spec") -> set[str]:
+def load_allowlist(spec_dir: str | Path = "docs/spec") -> set[str]:
     data = json.loads((Path(spec_dir) / "licenses.json").read_text())
     return set(data["redistributable_allowlist"])
 

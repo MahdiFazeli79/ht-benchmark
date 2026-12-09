@@ -20,9 +20,9 @@ jobs:
       # FAILS the step under `bash -e` — "skips cleanly" != "job passes". Pure
       # tests (no iverilog/yosys/torch) go here; tool-dependent ones go to the
       # extraction/elaborate jobs that install the tool.
-      - run: python -m pytest tests/test_validate.py tests/test_resolve.py tests/test_hw2vec_compat.py tests/test_secret_scan.py tests/test_circuit_list.py tests/test_r9_rate.py tests/test_metadata_elaboration.py tests/test_handle_classification.py tests/test_cost_guard.py tests/test_insertion.py tests/test_witness_parse.py tests/test_pilot_report.py -v
+      - run: python -m pytest tools/tests/test_validate.py tools/tests/test_resolve.py tools/tests/test_hw2vec_compat.py tools/tests/test_secret_scan.py tools/tests/test_circuit_list.py tools/tests/test_r9_rate.py tools/tests/test_metadata_elaboration.py tools/tests/test_handle_classification.py tools/tests/test_cost_guard.py tools/tests/test_insertion.py tools/tests/test_witness_parse.py tools/tests/test_pilot_report.py -v
       # Fail-closed secret scan over the whole tree (Tier-3 guard).
-      - run: PYTHONPATH=tools python -m htbench.secret_scan tools tests spec docs .github
+      - run: PYTHONPATH=tools python -m htbench.secret_scan tools generator docs .github
 
   extraction:
     # Reference extractor + round-trip gate. Needs Graphviz for pygraphviz.
@@ -35,12 +35,12 @@ jobs:
       # iverilog: Pyverilog's dataflow analyzer shells out to it as preprocessor.
       - run: sudo apt-get update && sudo apt-get install -y graphviz graphviz-dev iverilog
       - run: pip install jsonschema pytest pyverilog pygraphviz
-      - run: python -m pytest tests/test_roundtrip.py -v
+      - run: python -m pytest tools/tests/test_roundtrip.py -v
 
   elaborate:
     # Yosys-elaboration RTL front-end: runs the sv2v + yosys -chparam pipeline
     # for real (not skipped), like the round-trip gate above. sv2v pinned to
-    # match the version the stage was validated against (docs/phase1_sv2v_canary.md).
+    # match the version the stage was validated against (archive/notes/phase1_sv2v_canary.md).
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -55,6 +55,6 @@ jobs:
           sudo install -m 0755 sv2v-Linux/sv2v /usr/local/bin/sv2v
           sv2v --version && yosys -V
       - run: pip install jsonschema pytest pyverilog pygraphviz
-      - run: PYTHONPATH=tools python -m pytest tests/test_elaborate.py -v
+      - run: PYTHONPATH=tools python -m pytest tools/tests/test_elaborate.py -v
       # Phase-2 mechanical gauntlet + pilot driver (mock client, real gauntlet) — iverilog + yosys.
-      - run: PYTHONPATH=tools python -m pytest tests/test_gauntlet.py tests/test_pilot.py -v
+      - run: PYTHONPATH=tools python -m pytest tools/tests/test_gauntlet.py tools/tests/test_pilot.py -v

@@ -6,8 +6,9 @@ Copyright (c) 2026 Mahdi Fazeli
 Scope. This licence covers the benchmark data in this repository: the label
 records, witness vectors, power-up state files, sample descriptions, flow and
 host registries, manifests, and the Trojan logic inserted into the host
-circuits, under release/ and data/. The code under tools/, tests/, hooks/ and
-live_twins/ is covered by the MIT licence in the file LICENSE.
+circuits, under circuits/ and labels/. The code under tools/ and generator/
+is covered by the MIT licence in the file LICENSE. The development material
+under archive/ and the documentation under docs/ are not benchmark data.
 
 The data is licensed under the Creative Commons Attribution 4.0 International
 licence (CC BY 4.0, SPDX: CC-BY-4.0). The full text follows below.
@@ -23,7 +24,7 @@ circuits:
 - ITC'99 (b01 to b22): licensed under EUPL-1.2 by the CAD Group of
   Politecnico di Torino (https://github.com/cad-polito-it/I99T). From
   release v1.3 the Verilog and netlists derived from these hosts are
-  included, in release/v1.3/circuits/b*/. Those .v files, including the
+  included, in circuits/b*/ (release/v1.3/circuits/b*/ in v1.3). Those .v files, including the
   Trojan logic inserted into them, are distributed under EUPL-1.2, not under
   CC BY 4.0; each of those circuit folders holds the EUPL-1.2 text (LICENSE)
   and a notice of the original work and the modifications (NOTICE). The other
@@ -32,7 +33,7 @@ circuits:
   distributed only labels, hashes, witnesses and Trojan parameters for these
   hosts.
 
-release/v1.3/hosts.json records the upstream licence, the distribution mode
+labels/hosts.json records the upstream licence, the distribution mode
 and, for ITC'99, the licence of the derived files of every host.
 
 =======================================================================
