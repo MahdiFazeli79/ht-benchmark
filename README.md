@@ -121,7 +121,8 @@ inputs. The table is written by `python tools/htbench/circuit_sizes.py . --readm
 ## How the benchmark follows from the paper
 
 TROVE is built on the findings of the paper *What Synthesis Leaves of a
-Hardware Trojan* (M. Fazeli, under review). The paper measured seeded Trojans
+Hardware Trojan* (M. Fazeli, N. Fülling and A. Patooghy, under review). The
+paper measured seeded Trojans
 under three synthesis flows: synthesis removed most of them, a removal often
 still changed the rest of the netlist, and so the label of a netlist cannot be
 taken from its RTL. The paper ends with six guidelines for a Trojan benchmark,
